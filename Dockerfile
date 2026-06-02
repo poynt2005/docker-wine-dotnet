@@ -1,4 +1,4 @@
-FROM scottyhardy/docker-wine:devel-9.6-20240414
+FROM scottyhardy/docker-wine:devel-11.10-20260531
 
 
 ENV WINEDEBUG "fixme-all"
@@ -13,7 +13,7 @@ ENV WINEARCH "win32"
 RUN set -x -e; \
     entrypoint wineboot --init; \
     while true; do \
-      if timeout 30m winetricks --unattended --force cmd dotnet20 dotnet472 dotnet48 d3dx9_43 corefonts; then \
+      if timeout 30m winetricks --unattended --force cmd dotnet20 dotnet472 dotnet48 d3dx9_43 d3dx11_43 corefonts; then \
         break; \
       fi \
     done; \
