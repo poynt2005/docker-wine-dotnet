@@ -8,7 +8,7 @@ ENV XVFB_SERVER ":95"
 ENV XVFB_SCREEN "0"
 ENV XVFB_RESOLUTION "1024x768x8"
 ENV DISPLAY ":95"
-ENV WINEARCH "win32"
+ENV WINEARCH "win64"
 
 RUN set -x -e; \
     entrypoint wineboot --init; \
